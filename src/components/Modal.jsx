@@ -1,17 +1,18 @@
 import './Modal.css'
 
 
-function Modal() {
+function Modal({title, closeModal, confirmModal}) {
   return (
   <>
-  <div classname="modal">
-    <p classname="modal__title">Are you sure?</p>
-    <div classname="modal__buttons">
-      <button classname="btn btn__cancel">Cancel</button>
-      <button classname="btn">Confirm</button>
+  <div className="modal">
+    <p className="modal__title">{title}</p>
+    <div className="modal__buttons">
+      <button onClick={closeModal}
+        className="btn btn__cancel">Cancel</button>
+      <button onClick={confirmModal} className="btn">Confirm</button>
     </div>
   </div>
-  <div classname="backdrop" />
+  <div className="backdrop" />
 </>
   )
 }

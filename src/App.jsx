@@ -1,22 +1,25 @@
 import "./App.css";
-import Todo from "./components/Todo.jsx";
-import Title from "./components/Title.jsx";
-import Modal from "./components/Modal.jsx";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Users from "./pages/Users";
+import Nav from "./components/Nav";
 
 function App() {
   return (
-    <div>
-      <Title />
-      <div className="todo__wrapper">
-        <Todo></Todo>
-        <Todo></Todo>
-        <Todo></Todo>
-        <Todo></Todo>
-        <Todo></Todo>
+      <div>
+        <Router>
+          <Nav/>
+          <Routes>
+            <Route path="/" element={<Home />}/>
+            <Route path="/users/:username" element={<Users />}/>
+
+          </Routes>
+
+        </Router>
       </div>
-      <Modal />
-    </div>
-  );
-}
+  
+)}
 
 export default App;
